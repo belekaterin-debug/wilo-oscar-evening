@@ -1,5 +1,7 @@
 import { useState, type FormEvent } from "react";
 
+import { CalendarButton } from "./CalendarButton";
+
 const ENDPOINT = "https://formspree.io/f/mzeggolv";
 
 type Status = "idle" | "sending" | "success" | "error";
@@ -14,7 +16,10 @@ export function RsvpForm() {
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
-    const field = (key: string, max: number) => String(fd.get(key) ?? "").trim().slice(0, max);
+    const field = (key: string, max: number) =>
+      String(fd.get(key) ?? "")
+        .trim()
+        .slice(0, max);
     const payload = {
       name: field("name", 120),
       company: field("company", 160),
@@ -44,20 +49,51 @@ export function RsvpForm() {
         <div className="grid gap-5 sm:grid-cols-2">
           <label className={labelClass}>
             ФИО Главного инженера вечера *
-            <input name="name" type="text" required maxLength={120} autoComplete="name" disabled={locked} className={inputClass} />
+            <input
+              name="name"
+              type="text"
+              required
+              maxLength={120}
+              autoComplete="name"
+              disabled={locked}
+              className={inputClass}
+            />
           </label>
           <label className={labelClass}>
             Организация / Проектное бюро *
-            <input name="company" type="text" required maxLength={160} autoComplete="organization" disabled={locked} className={inputClass} />
+            <input
+              name="company"
+              type="text"
+              required
+              maxLength={160}
+              autoComplete="organization"
+              disabled={locked}
+              className={inputClass}
+            />
           </label>
         </div>
         <label className={labelClass}>
           Контактный телефон *
-          <input name="phone" type="tel" required maxLength={40} autoComplete="tel" placeholder="+375 __ ___-__-__" disabled={locked} className={inputClass} />
+          <input
+            name="phone"
+            type="tel"
+            required
+            maxLength={40}
+            autoComplete="tel"
+            placeholder="+375 __ ___-__-__"
+            disabled={locked}
+            className={inputClass}
+          />
         </label>
         <label className={labelClass}>
           Особые технические условия (пожелания по напиткам)
-          <textarea name="notes" rows={3} maxLength={1000} disabled={locked} className={inputClass} />
+          <textarea
+            name="notes"
+            rows={3}
+            maxLength={1000}
+            disabled={locked}
+            className={inputClass}
+          />
         </label>
 
         {status === "error" && (
@@ -79,7 +115,7 @@ export function RsvpForm() {
       {status === "success" && (
         <div
           role="status"
-          className="absolute inset-0 flex flex-col items-center justify-center gap-6 bg-ink/90 p-6 text-center"
+          className="absolute inset-0 flex flex-col items-center justify-center gap-5 overflow-y-auto bg-ink/90 p-4 sm:p-6 text-center"
         >
           <div className="stamp-hit border-4 border-primary p-1.5">
             <div className="border-2 border-stamp px-5 py-3 font-mono text-3xl font-bold tracking-[0.18em] text-stamp uppercase sm:px-8 sm:text-5xl">
@@ -90,6 +126,7 @@ export function RsvpForm() {
             Штамп успешно поставлен! Ждем вас 28 января в 17:30 на золотой дорожке в Waldorf Astoria
             Minsk.
           </p>
+          <CalendarButton className="w-full max-w-md" />
         </div>
       )}
     </div>

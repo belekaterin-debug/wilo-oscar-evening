@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 
+import { CalendarButton } from "@/components/invite/CalendarButton";
+import { Countdown } from "@/components/invite/Countdown";
 import { NodeDialog } from "@/components/invite/NodeDialog";
 import { RsvpForm } from "@/components/invite/RsvpForm";
 import { Schema } from "@/components/invite/Schema";
@@ -31,7 +33,15 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-function SectionHead({ code, title, children }: { code: string; title: string; children?: ReactNode }) {
+function SectionHead({
+  code,
+  title,
+  children,
+}: {
+  code: string;
+  title: string;
+  children?: ReactNode;
+}) {
   return (
     <header className="mb-6 sm:mb-8">
       <div className="inline-block bg-ink px-2.5 py-1 font-mono text-xs tracking-widest text-gold-soft uppercase">
@@ -70,13 +80,18 @@ function Index() {
             Рабочая документация главного светского события. Итоговая церемония награждения
             победителей конкурса «Энергоэффективность и инновации 2026».
           </p>
-          <div className="mt-8 grid max-w-xl grid-cols-2 border border-primary bg-card font-mono text-sm">
+          <Countdown />
+          <div className="mt-4 grid max-w-xl grid-cols-2 border border-primary bg-card font-mono text-sm">
             <div className="border-r border-border px-3 py-2.5">
-              <div className="text-[10px] tracking-widest text-muted-foreground uppercase">Дата</div>
+              <div className="text-[10px] tracking-widest text-muted-foreground uppercase">
+                Дата
+              </div>
               <div className="mt-0.5 text-gold-soft">28 января, 17:30</div>
             </div>
             <div className="px-3 py-2.5">
-              <div className="text-[10px] tracking-widest text-muted-foreground uppercase">Объект</div>
+              <div className="text-[10px] tracking-widest text-muted-foreground uppercase">
+                Объект
+              </div>
               <div className="mt-0.5 text-gold-soft">Waldorf Astoria Minsk</div>
             </div>
           </div>
@@ -111,7 +126,9 @@ function Index() {
               <div className="font-mono text-xs tracking-widest text-gold-soft uppercase">
                 ТР-1 · Требования к внешнему виду
               </div>
-              <h3 className="mt-3 text-xl font-bold sm:text-2xl">Дресс-код: Black Tie / Cocktail</h3>
+              <h3 className="mt-3 text-xl font-bold sm:text-2xl">
+                Дресс-код: Black Tie / Cocktail
+              </h3>
               <p className="mt-3 leading-relaxed">
                 Вечерние платья, смокинги или костюмы. Допустимое отклонение от стандарта
                 элегантности: <span className="font-mono text-gold-soft">±10%</span>.
@@ -133,14 +150,17 @@ function Index() {
                 </a>
                 .
               </p>
-              <a
-                href={MAP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-6 inline-flex w-full items-center justify-center gap-2 border border-primary px-5 py-3.5 text-center font-mono text-sm font-bold tracking-wider text-gold-soft uppercase transition-colors hover:bg-primary hover:text-primary-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden sm:w-auto"
-              >
-                Построить трассировку маршрута <span aria-hidden="true">↗</span>
-              </a>
+              <div className="mt-6 flex flex-col gap-3">
+                <a
+                  href={MAP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-full items-center justify-center gap-2 border border-primary px-5 py-3.5 text-center font-mono text-sm font-bold tracking-wider text-gold-soft uppercase transition-colors hover:bg-primary hover:text-primary-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden"
+                >
+                  Построить трассировку маршрута <span aria-hidden="true">↗</span>
+                </a>
+                <CalendarButton className="w-full" />
+              </div>
             </div>
           </div>
         </section>

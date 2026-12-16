@@ -34,3 +34,5 @@ use the editor.
 - The evening schema is hand-drawn SVG with two layouts (wide / tall) in `Schema.tsx`; keep the pulse ring outside the clickable `<g>`. Why: the animated ring otherwise shifts the hit target.
 - RSVP posts JSON straight from the browser to the user's Formspree endpoint; no backend. Browser checks must stub `formspree.io`. Why: real submissions email the organiser.
 - All UI copy is Russian; colors come from tokens in `src/styles.css`.
+- Event date/time constants, countdown maths and calendar (Google URL, .ics) builders live in `src/lib/event.ts`, stored as UTC instants. Why: one source for timer and both calendar options, independent of the visitor's time zone.
+- The countdown renders its digits only after mount. Why: server and browser clocks differ, which would break hydration.

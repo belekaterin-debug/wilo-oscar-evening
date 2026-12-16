@@ -37,7 +37,9 @@ export function NodeDialog({ node, onClose }: { node: ProgramNode | null; onClos
                   <dt className="font-mono text-[11px] tracking-widest text-muted-foreground uppercase">
                     Тайминг
                   </dt>
-                  <dd className="mt-1 font-mono text-base font-medium text-gold-soft">{node.timing}</dd>
+                  <dd className="mt-1 font-mono text-base font-medium text-gold-soft">
+                    {node.timing}
+                  </dd>
                 </div>
                 <div className="px-4 py-3">
                   <dt className="font-mono text-[11px] tracking-widest text-muted-foreground uppercase">
