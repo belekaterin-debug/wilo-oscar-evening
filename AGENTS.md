@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Invitation page
+- The whole invitation is one route (`src/routes/index.tsx`) built from `src/components/invite/*`; programme texts and the `?name=` guest rule live in `src/lib/program.ts`. Why: copy changes stay in one data file.
+- The evening schema is hand-drawn SVG with two layouts (wide / tall) in `Schema.tsx`; keep the pulse ring outside the clickable `<g>`. Why: the animated ring otherwise shifts the hit target.
+- RSVP posts JSON straight from the browser to the user's Formspree endpoint; no backend. Browser checks must stub `formspree.io`. Why: real submissions email the organiser.
+- All UI copy is Russian; colors come from tokens in `src/styles.css`.
