@@ -9,10 +9,24 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+// GitHub Pages serves the site from /wilo-oscar-evening/ as plain static files. The deploy
+// workflow sets GITHUB_PAGES=true; everywhere else (Lovable preview and publish) the site
+// stays at the root and keeps its normal server build.
+const githubPages = process.env["GITHUB_PAGES"] === "true";
+
 export default defineConfig({
+  vite: { base: githubPages ? "/wilo-oscar-evening/" : "/" },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+    ...(githubPages
+      ? {
+          pages: [{ path: "/" }],
+          prerender: { enabled: true, autoStaticPathsDiscovery: false },
+        }
+      : {}),
   },
+  // No server on GitHub Pages: skip the server bundle and keep only the prerendered files.
+  ...(githubPages ? { nitro: false as const } : {}),
 });

@@ -36,3 +36,8 @@ use the editor.
 - All UI copy is Russian; colors come from tokens in `src/styles.css`.
 - Event date/time constants, countdown maths and calendar (Google URL, .ics) builders live in `src/lib/event.ts`, stored as UTC instants. Why: one source for timer and both calendar options, independent of the visitor's time zone.
 - The countdown renders its digits only after mount. Why: server and browser clocks differ, which would break hydration.
+
+## GitHub Pages build
+- `GITHUB_PAGES=true` (set only in `.github/workflows/deploy.yml`) switches `vite.config.ts` to a static build: sub-path `base`, prerendered `/`, no nitro; output is `dist/client`. Without it the Lovable server build at `/` is unchanged. Why: an unconditional `base` breaks the Lovable preview and published site.
+- Root-relative URLs in markup use `import.meta.env.BASE_URL`, never a bare `/`. Why: the Pages copy lives under the repository sub-path.
+- The workflow installs with `bun install --frozen-lockfile`. Why: the only lockfile is `bun.lock`, so `npm ci` fails.
