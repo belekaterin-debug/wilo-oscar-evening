@@ -123,7 +123,7 @@ export function RsvpForm() {
             </div>
           </div>
           <p className="max-w-md text-base leading-relaxed sm:text-lg">
-            Штамп успешно поставлен! Ждем вас 28 января в 17:30 на золотой дорожке в Waldorf Astoria
+            Штамп успешно поставлен! Ждем вас 18 февраля в 17:00 на красной дорожке в Waldorf Astoria
             Minsk.
           </p>
           <CalendarButton className="w-full max-w-md" />

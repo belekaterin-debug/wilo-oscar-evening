@@ -3,8 +3,8 @@ import { describe, expect, it } from "vitest";
 import { LAUNCH_AT, buildIcs, countdown, googleCalendarUrl } from "@/lib/event";
 
 describe("счётчик до пуска", () => {
-  it("цель — 28 января 2027, 18:00 по Минску (UTC+3)", () => {
-    expect(new Date(LAUNCH_AT).toISOString()).toBe("2027-01-28T15:00:00.000Z");
+  it("цель — 18 февраля 2027, 17:00 по Минску (UTC+3)", () => {
+    expect(new Date(LAUNCH_AT).toISOString()).toBe("2027-02-18T14:00:00.000Z");
   });
   it("раскладывает остаток на дни, часы, минуты и секунды", () => {
     const now = LAUNCH_AT - ((2 * 24 + 3) * 3600 + 4 * 60 + 5) * 1000;
@@ -16,12 +16,12 @@ describe("счётчик до пуска", () => {
 });
 
 describe("событие для календаря", () => {
-  it("идёт 28 января 2027 с 17:30 до 23:00 (UTC+3)", () => {
+  it("идёт 18 февраля 2027 с 17:00 до 22:30 (UTC+3)", () => {
     const ics = buildIcs();
-    expect(ics).toContain("DTSTART:20270128T143000Z");
-    expect(ics).toContain("DTEND:20270128T200000Z");
+    expect(ics).toContain("DTSTART:20270218T140000Z");
+    expect(ics).toContain("DTEND:20270218T193000Z");
     expect(new URL(googleCalendarUrl()).searchParams.get("dates")).toBe(
-      "20270128T143000Z/20270128T200000Z",
+      "20270218T140000Z/20270218T193000Z",
     );
   });
   it("содержит название, место и описание", () => {

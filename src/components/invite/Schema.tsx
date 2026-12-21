@@ -150,7 +150,7 @@ function SchemaSvg({
             Т1 →
           </text>
           <text x="930" y="338">
-            → 23:00
+            → 22:30
           </text>
           <path d="M110 60H890" stroke="var(--foreground)" strokeOpacity="0.45" strokeWidth="0.8" />
           <path
@@ -160,7 +160,7 @@ function SchemaSvg({
             strokeWidth="0.8"
           />
           <text x="500" y="50" textAnchor="middle">
-            L = 5,5 ч · 17:30 — 23:00
+            L = 5,5 ч · 17:00 — 22:30
           </text>
           <text x="940" y={layout.h - 24} textAnchor="end" fillOpacity="0.5">
             М 1:1 · СХЕМА АКСОНОМЕТРИЧЕСКАЯ

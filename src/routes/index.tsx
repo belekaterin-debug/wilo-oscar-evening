@@ -12,7 +12,7 @@ import { PROGRAM, guestName, type NodeId } from "@/lib/program";
 
 const TITLE = "Инженерный Оскар 2026 — приглашение на церемонию";
 const DESCRIPTION =
-  "Рабочая документация главного светского события: 28 января, 17:30, Waldorf Astoria Minsk. Изучите схему вечера и согласуйте своё участие.";
+  "Рабочая документация главного светского события: 18 февраля, 17:00, Waldorf Astoria Minsk. Изучите схему вечера и согласуйте своё участие.";
 const MAP_URL = "https://yandex.by/maps/?text=Waldorf%20Astoria%20Minsk";
 
 export const Route = createFileRoute("/")({
@@ -86,7 +86,7 @@ function Index() {
               <div className="text-[10px] tracking-widest text-muted-foreground uppercase">
                 Дата
               </div>
-              <div className="mt-0.5 text-gold-soft">28 января, 17:30</div>
+              <div className="mt-0.5 text-gold-soft">18 февраля, 17:00</div>
             </div>
             <div className="px-3 py-2.5">
               <div className="text-[10px] tracking-widest text-muted-foreground uppercase">

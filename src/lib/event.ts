@@ -1,10 +1,10 @@
 /** Дата и данные события. Все моменты заданы в UTC (Минск = UTC+3). */
-export const LAUNCH_AT = Date.UTC(2027, 0, 28, 15, 0, 0); // 28.01.2027 18:00 UTC+3
+export const LAUNCH_AT = Date.UTC(2027, 1, 18, 14, 0, 0); // 18.02.2027 17:00 UTC+3
 
 export const CALENDAR_EVENT = {
   title: "Инженерный Оскар — Церемония награждения",
-  startUtc: "20270128T143000Z", // 17:30 UTC+3
-  endUtc: "20270128T200000Z", // 23:00 UTC+3
+  startUtc: "20270218T140000Z", // 17:00 UTC+3
+  endUtc: "20270218T193000Z", // 22:30 UTC+3
   location: "Waldorf Astoria Minsk, ул. Янки Купалы, 27, Минск",
   description: "Рабочая документация главного светского события. Дресс-код: Black Tie / Cocktail.",
 } as const;

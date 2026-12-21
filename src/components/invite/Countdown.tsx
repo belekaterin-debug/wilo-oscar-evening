@@ -4,7 +4,7 @@ import { countdown } from "@/lib/event";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-/** Табло КИП: отсчёт до 28.01.2027 18:00 (UTC+3). Значения появляются только в браузере. */
+/** Табло КИП: отсчёт до 18.02.2027 17:00 (UTC+3). Значения появляются только в браузере. */
 export function Countdown() {
   const [now, setNow] = useState<number | null>(null);
 

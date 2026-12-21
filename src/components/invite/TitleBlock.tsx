@@ -53,7 +53,7 @@ export function TitleBlock({ guest }: { guest: string }) {
             </Cell>
           </div>
           <Cell label="Дата ввода в эксплуатацию" className="border-b-0">
-            <span className="font-mono text-lg text-gold-soft">28 января, 17:30</span>
+            <span className="font-mono text-lg text-gold-soft">18 февраля, 17:00</span>
           </Cell>
         </div>
       </div>
