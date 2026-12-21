@@ -86,7 +86,8 @@ export function RsvpForm() {
           />
         </label>
         <label className={labelClass}>
-          Особые технические условия (пожелания по напиткам)
+          Особые технические условия (пожелания по напиткам: вино белое, вино красное, водка,
+          коньяк)
           <textarea
             name="notes"
             rows={3}

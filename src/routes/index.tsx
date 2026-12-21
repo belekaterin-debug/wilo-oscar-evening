@@ -150,8 +150,8 @@ function Index() {
               </div>
               <h3 className="mt-3 text-xl font-bold sm:text-2xl">Waldorf Astoria Minsk</h3>
               <p className="mt-3 leading-relaxed">
-                ул. Янки Купалы, 27, Минск. Метро: Немига, Купаловская, Октябрьская. Предусмотрен
-                VIP-паркинг, если планируете ехать на авто, свяжитесь с организатором{" "}
+                ул. Янки Купалы, 27, Минск. Метро: Немига, Купаловская, Октябрьская. По всем вопросам
+                обращайтесь{" "}
                 <a
                   href="tel:+375296623471"
                   className="font-mono whitespace-nowrap text-gold-soft underline underline-offset-4"
