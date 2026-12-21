@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 
+import { WiloLogo } from "./WiloLogo";
+
 function Cell({
   label,
   children,
@@ -52,9 +54,14 @@ export function TitleBlock({ guest }: { guest: string }) {
               <span className="font-mono">1</span>
             </Cell>
           </div>
-          <Cell label="Дата ввода в эксплуатацию" className="border-b-0">
-            <span className="font-mono text-lg text-gold-soft">18 февраля, 17:00</span>
-          </Cell>
+          <div className="grid grid-cols-[minmax(0,1fr)_auto]">
+            <Cell label="Дата ввода в эксплуатацию" className="border-r border-b-0">
+              <span className="font-mono text-lg text-gold-soft">18 февраля, 17:00</span>
+            </Cell>
+            <Cell label="Организация" className="border-b-0">
+              <WiloLogo className="h-6 sm:h-7" />
+            </Cell>
+          </div>
         </div>
       </div>
     </div>

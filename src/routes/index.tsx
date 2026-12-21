@@ -8,6 +8,7 @@ import { RsvpForm } from "@/components/invite/RsvpForm";
 import { Schema } from "@/components/invite/Schema";
 import { SheetFrame } from "@/components/invite/SheetFrame";
 import { TitleBlock } from "@/components/invite/TitleBlock";
+import { WiloLogo } from "@/components/invite/WiloLogo";
 import { PROGRAM, guestName, type NodeId } from "@/lib/program";
 
 const TITLE = "Инженерный Оскар 2026 — приглашение на церемонию";
@@ -67,6 +68,15 @@ function Index() {
       <main className="mx-auto max-w-6xl px-8 pt-10 pb-16 sm:px-14 sm:pt-16 sm:pb-24">
         {/* Блок 1 */}
         <section className="flex min-h-[78dvh] flex-col justify-center py-10">
+          <a
+            href="https://wilo.by"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Wilo — открыть сайт wilo.by в новой вкладке"
+            className="mb-8 inline-block self-start transition-opacity hover:opacity-80 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background focus-visible:outline-hidden sm:mb-10"
+          >
+            <WiloLogo priority className="h-10 sm:h-14" />
+          </a>
           <div className="inline-block self-start bg-ink px-3 py-1.5 font-mono text-xs tracking-widest text-gold-soft sm:text-sm">
             ПРОЕКТ № OSCAR-BY-2026
           </div>

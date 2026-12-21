@@ -40,4 +40,5 @@ use the editor.
 ## GitHub Pages build
 - `GITHUB_PAGES=true` (set only in `.github/workflows/deploy.yml`) switches `vite.config.ts` to a static build: sub-path `base`, prerendered `/`, no nitro; output is `dist/client`. Without it the Lovable server build at `/` is unchanged. Why: an unconditional `base` breaks the Lovable preview and published site.
 - Root-relative URLs in markup use `import.meta.env.BASE_URL`, never a bare `/`. Why: the Pages copy lives under the repository sub-path.
+- Images the page shows are files in `src/assets` imported by Vite, and the favicon is a file in `public/`, never Lovable CDN asset pointers. Why: `/__l5e/` asset URLs do not exist on GitHub Pages.
 - The workflow installs with `bun install --frozen-lockfile`. Why: the only lockfile is `bun.lock`, so `npm ci` fails.
