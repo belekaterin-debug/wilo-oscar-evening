@@ -48,7 +48,7 @@ export function RsvpForm() {
       <form onSubmit={onSubmit} className="grid gap-5 p-5 sm:p-8" inert={status === "success"}>
         <div className="grid gap-5 sm:grid-cols-2">
           <label className={labelClass}>
-            ФИО Главного инженера вечера *
+            Ваше ФИО *
             <input
               name="name"
               type="text"
